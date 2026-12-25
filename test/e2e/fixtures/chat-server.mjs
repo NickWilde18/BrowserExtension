@@ -130,7 +130,7 @@ const server = http.createServer(async (req, res) => {
     state.authorizations++;
     res.setHeader('Content-Type', 'text/html; charset=utf-8');
     const query = url.search.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
-    res.end(`<!doctype html><title>Authorize browser</title><form method="post" action="/chat/browser/authorize/${query}"><button name="decision" value="allow">Authorize browser</button><button name="decision" value="deny">Decline authorization</button></form>`);
+    res.end(`<!doctype html><title>Authorize browser</title><form method="post" action="/chat/browser/authorize/${query}"><button name="decision" value="allow">Allow</button><button name="decision" value="deny">Cancel</button></form>`);
     return;
   }
   if (url.pathname === '/chat/browser/authorize/' && req.method === 'POST') {

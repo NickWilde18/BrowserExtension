@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
+ RUN  v4.1.12 /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
 
  ❯ test/unit/site-lifecycle.test.ts (2 tests | 2 failed) 9ms
      × 换账号清理时旧grant还在等读存储，不能在clear后重新加回授权 6ms

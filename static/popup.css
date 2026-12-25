@@ -91,6 +91,7 @@ footer { flex-shrink: 0; border-top: 1px solid var(--line); padding: 12px 14px; 
 .row input { flex: 1; min-width: 0; }
 .prose { padding: 12px 14px; display: grid; gap: 8px; }
 .prose p { font-size: 12.5px; }
+.prose a { color: var(--purple); text-underline-offset: 3px; }
 
 .gate { flex: 1; display: flex; flex-direction: column; padding: 14px; }
 .gate-body { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 8px; padding: 0 8px; }

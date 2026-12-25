@@ -29,7 +29,7 @@ Running 6 tests using 1 worker
       29 |     if (kind === '自输完成') expect(await (await aiPage(h, '/form.html')).locator('#pw').inputValue()).toBe('user-edited');
       30 |     await expect.poll(() => h.ctx.pages().filter((p) => p.url().includes('approval.html')).length).toBe(0);
       31 |   });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
 
     Error Context: test-results/approval-timeout-密码确认超时保留准确结果与已发生效果/error-context.md
 
@@ -53,7 +53,7 @@ Running 6 tests using 1 worker
       29 |     if (kind === '自输完成') expect(await (await aiPage(h, '/form.html')).locator('#pw').inputValue()).toBe('user-edited');
       30 |     await expect.poll(() => h.ctx.pages().filter((p) => p.url().includes('approval.html')).length).toBe(0);
       31 |   });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
 
     Error Context: test-results/approval-timeout-自输完成超时保留准确结果与已发生效果/error-context.md
 
@@ -77,7 +77,7 @@ Running 6 tests using 1 worker
       29 |     if (kind === '自输完成') expect(await (await aiPage(h, '/form.html')).locator('#pw').inputValue()).toBe('user-edited');
       30 |     await expect.poll(() => h.ctx.pages().filter((p) => p.url().includes('approval.html')).length).toBe(0);
       31 |   });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
 
     Error Context: test-results/approval-timeout-脚本确认超时保留准确结果与已发生效果/error-context.md
 
@@ -101,7 +101,7 @@ Running 6 tests using 1 worker
       29 |     if (kind === '自输完成') expect(await (await aiPage(h, '/form.html')).locator('#pw').inputValue()).toBe('user-edited');
       30 |     await expect.poll(() => h.ctx.pages().filter((p) => p.url().includes('approval.html')).length).toBe(0);
       31 |   });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
 
     Error Context: test-results/approval-timeout-上传确认超时保留准确结果与已发生效果/error-context.md
 
@@ -125,7 +125,7 @@ Running 6 tests using 1 worker
       29 |     if (kind === '自输完成') expect(await (await aiPage(h, '/form.html')).locator('#pw').inputValue()).toBe('user-edited');
       30 |     await expect.poll(() => h.ctx.pages().filter((p) => p.url().includes('approval.html')).length).toBe(0);
       31 |   });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:28:20
 
     Error Context: test-results/approval-timeout-跨站确认超时保留准确结果与已发生效果/error-context.md
 
@@ -151,7 +151,7 @@ Running 6 tests using 1 worker
       28 |     else expect(r).toMatchObject({ outcome: 'error', code: 'approval_timeout' });
       29 |     if (kind === '自输完成') expect(await (await aiPage(h, '/form.html')).locator('#pw').inputValue()).toBe('user-edited');
       30 |     await expect.poll(() => h.ctx.pages().filter((p) => p.url().includes('approval.html')).length).toBe(0);
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:27:36
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/approval-timeout.spec.ts:27:36
 
     Error Context: test-results/approval-timeout-下载确认超时保留准确结果与已发生效果/error-context.md
 

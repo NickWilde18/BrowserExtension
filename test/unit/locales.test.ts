@@ -68,4 +68,36 @@ describe('界面文案', () => {
     expect([zh.controlTakeOver!.message, en.controlTakeOver!.message]).toEqual(['手动接管', 'Take over']);
     expect([zh.brandName!.message, en.brandName!.message]).toEqual(['大学 AI 服务平台', 'AI Service']);
   });
+
+  it('没有占位、待核定和内部进度话', () => {
+    const banned = /待核定|待定|待接入|未接入|TODO|TBD|pending approval|until automatic review/i;
+    const hits = [...Object.entries(zh), ...Object.entries(en)].filter(([, v]) => banned.test(v.message)).map(([k]) => k);
+    expect(hits).toEqual([]);
+  });
+
+  it('“帮助与关于”写平台公开的联系方式', () => {
+    const html = readFileSync(path.join(root, 'static/popup.html'), 'utf8');
+    const about = html.slice(html.indexOf('id="aboutView"'));
+    expect(about).toContain('href="mailto:gpt@cuhk.edu.cn"');
+    expect(about).toContain('href="tel:0755-84273333"');
+  });
+
+  it('文案里引用的按钮名就是按钮上的字', () => {
+    // 平台授权页的确认按钮叫“允许 / Allow”（平台前端 browserExtension.authorize.approve）。
+    expect(zh.signingIn!.message).toContain('“允许”');
+    expect(en.signingIn!.message).toContain('“Allow”');
+    for (const messages of [zh, en]) {
+      const label = (key: string) => messages[key]!.message;
+      expect(label('loginFailed')).toContain(label('login'));
+      expect(label('globalResumeHint')).toContain(label('controlResume'));
+      // 申请权限这一步，按钮上写的是 settingsContinue，不是“保存”。
+      expect(label('serverPermissionHint')).toContain(label('settingsContinue'));
+      expect(label('serverPermissionDenied')).toContain(label('settingsContinue'));
+    }
+  });
+
+  it('共享的前提写清楚：对话要先用过一次浏览器（TabRegistry.shareTarget）', () => {
+    expect(zh.noConversationHint!.message).toContain('用一次浏览器');
+    expect(en.noConversationHint!.message).toContain('use the browser once');
+  });
 });

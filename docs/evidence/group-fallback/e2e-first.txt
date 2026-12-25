@@ -137,7 +137,7 @@ Running 76 tests using 1 worker
       114 |   const page = ctx.pages().find((p) => p.url().includes('/upload.html'));
       115 |   await expect.poll(() => page?.locator('#out').textContent()).toContain('visible:note.txt:12:text/plain');
       116 | });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/transport.spec.ts:113:40
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/transport.spec.ts:113:40
 
     Error Context: test-results/transport-上传：经-uploads-按令牌取文件内容/error-context.md
 

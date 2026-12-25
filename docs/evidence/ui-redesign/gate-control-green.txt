@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
+ RUN  v4.1.12 /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
 
  ✓ test/unit/control.test.ts > 显式对话接管 > 释放确认前保持接管中并阻止本对话，其他对话不受影响 57ms
  ✓ test/unit/control.test.ts > 显式对话接管 > 等确认是对话级计数：最后一个确认结束才撤销；只在显示变化时通知刷新；多余的撤销不变负数 1ms

@@ -18,7 +18,7 @@ Running 1 test using 1 worker
       201 |   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(400);
       202 |
       203 |   const snap = await snapshot();
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:200:70
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:200:70
 
     Error Context: test-results/actions-scroll：首个可信滚轮到达页面，随后可滚到元素/error-context.md
 

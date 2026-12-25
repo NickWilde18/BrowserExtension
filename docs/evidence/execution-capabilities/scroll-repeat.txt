@@ -22,7 +22,7 @@ Running 5 tests using 1 worker
       195 |
       196 |   const snap = await snapshot();
       197 |   await call(h, 'scroll', { element: 'Bottom', ref: refOf(snap, 'Bottom') });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
 
     Error Context: test-results/actions-scroll：滚到元素与滚轮/error-context.md
 
@@ -40,7 +40,7 @@ Running 5 tests using 1 worker
       195 |
       196 |   const snap = await snapshot();
       197 |   await call(h, 'scroll', { element: 'Bottom', ref: refOf(snap, 'Bottom') });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
 
     Error Context: test-results/actions-scroll：滚到元素与滚轮-repeat1/error-context.md
 
@@ -58,7 +58,7 @@ Running 5 tests using 1 worker
       195 |
       196 |   const snap = await snapshot();
       197 |   await call(h, 'scroll', { element: 'Bottom', ref: refOf(snap, 'Bottom') });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
 
     Error Context: test-results/actions-scroll：滚到元素与滚轮-repeat2/error-context.md
 
@@ -76,7 +76,7 @@ Running 5 tests using 1 worker
       195 |
       196 |   const snap = await snapshot();
       197 |   await call(h, 'scroll', { element: 'Bottom', ref: refOf(snap, 'Bottom') });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
 
     Error Context: test-results/actions-scroll：滚到元素与滚轮-repeat3/error-context.md
 
@@ -94,7 +94,7 @@ Running 5 tests using 1 worker
       195 |
       196 |   const snap = await snapshot();
       197 |   await call(h, 'scroll', { element: 'Bottom', ref: refOf(snap, 'Bottom') });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/actions.spec.ts:194:53
 
     Error Context: test-results/actions-scroll：滚到元素与滚轮-repeat4/error-context.md
 

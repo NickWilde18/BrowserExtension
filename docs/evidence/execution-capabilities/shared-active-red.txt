@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
+ RUN  v4.1.12 /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
 
  ❯ test/unit/misc.test.ts (16 tests | 1 failed | 15 skipped) 6ms
      × 对话先请求读取但没有当前页时，随后共享的页成为当前页 5ms
