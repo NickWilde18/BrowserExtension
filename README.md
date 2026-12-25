@@ -48,6 +48,19 @@ PLATFORM_ORIGIN=https://<平台对外地址> pnpm build        # 产物在 dist/
 - 生产构建检查产物：不含测试用的假传输与测试入口，含真实传输，不出现 `X-Service`。`--fake-transport` 只能和
   `--test-hooks` 一起用。
 
+### 打安装包
+
+```bash
+pnpm pack:zip                    # 产物在 release/；也可以写 pnpm pack:zip --out <目录>
+```
+
+- 得到 `browser-extension.zip` 和 `browser-extension.json`（插件版本、来源提交、zip 的 sha256）。有未提交改动时不打包；
+  同一份源码和锁文件每次打出的 zip 一样，拿 sha256 就能核对。
+- 这是一份通用包：平台地址写的是占位 `https://platform-origin.invalid`，直接解压安装连不上平台。平台的安装页在用户点
+  下载时，把 `manifest.json` 的主机权限和 `originFiles` 列出的脚本换成当前站点的地址，再生成给用户的 zip。
+- 插件文件直接放在 zip 根上，第三方许可在 `third_party/`。
+- 改了插件后要重新打包，并更新平台前端仓库里的这两个文件。
+
 ## 开发者模式安装
 
 `chrome://extensions`（Edge 是 `edge://extensions`）打开“开发者模式”（Edge 叫“开发人员模式”）→ 点“加载未打包的扩展程序”（Edge 叫“加载解压缩的扩展”）→ 选 `dist/`。
