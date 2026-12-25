@@ -75,7 +75,7 @@ describe('界面文案', () => {
     expect(hits).toEqual([]);
   });
 
-  it('「帮助与关于」写平台公开的联系方式', () => {
+  it('“帮助与关于”写平台公开的联系方式', () => {
     const html = readFileSync(path.join(root, 'static/popup.html'), 'utf8');
     const about = html.slice(html.indexOf('id="aboutView"'));
     expect(about).toContain('href="mailto:gpt@cuhk.edu.cn"');
@@ -83,14 +83,14 @@ describe('界面文案', () => {
   });
 
   it('文案里引用的按钮名就是按钮上的字', () => {
-    // 平台授权页的确认按钮叫「允许 / Allow」（平台前端 browserExtension.authorize.approve）。
+    // 平台授权页的确认按钮叫“允许 / Allow”（平台前端 browserExtension.authorize.approve）。
     expect(zh.signingIn!.message).toContain('“允许”');
     expect(en.signingIn!.message).toContain('“Allow”');
     for (const messages of [zh, en]) {
       const label = (key: string) => messages[key]!.message;
       expect(label('loginFailed')).toContain(label('login'));
       expect(label('globalResumeHint')).toContain(label('controlResume'));
-      // 申请权限这一步，按钮上写的是 settingsContinue，不是「保存」。
+      // 申请权限这一步，按钮上写的是 settingsContinue，不是“保存”。
       expect(label('serverPermissionHint')).toContain(label('settingsContinue'));
       expect(label('serverPermissionDenied')).toContain(label('settingsContinue'));
     }
