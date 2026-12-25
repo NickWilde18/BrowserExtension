@@ -40,7 +40,7 @@ test('不申请 cookies；平台 Cookie 新增/删除不改变独立登录', asy
 
 test('用户拒绝不换凭据，重新点击可授权；并发点击只有一个授权流程', async () => {
   const before = await fixture();
-  await signIn(ctx, popup, 'Decline authorization');
+  await signIn(ctx, popup, 'Cancel');
   expect((await fixture()).exchanges).toBe(before.exchanges);
   const opened = ctx.waitForEvent('page');
   const pending = popup.evaluate(() => Promise.all([
@@ -48,7 +48,7 @@ test('用户拒绝不换凭据，重新点击可授权；并发点击只有一�
     chrome.runtime.sendMessage({ type: 'popup:login' }),
   ]));
   const authorization = await opened;
-  await authorization.getByRole('button', { name: 'Authorize browser', exact: true }).click();
+  await authorization.getByRole('button', { name: 'Allow', exact: true }).click();
   expect(await pending).toEqual([{ ok: true }, { ok: true }]);
   expect((await fixture()).authorizations).toBe(before.authorizations + 2);
   expect((await fixture()).exchanges).toBe(before.exchanges + 1);
@@ -60,7 +60,7 @@ test('回调 state 不符不换凭据、不登录，仍可重新授权', async (
   const opened = ctx.waitForEvent('page');
   await popup.locator('#login').click();
   const authorization = await opened;
-  await authorization.getByRole('button', { name: 'Authorize browser', exact: true }).click();
+  await authorization.getByRole('button', { name: 'Allow', exact: true }).click();
   await expect(popup.locator('#authError')).toBeVisible();
   expect((await fixture()).exchanges).toBe(before.exchanges);
   expect(await sw.evaluate(async () => !!(await chrome.storage.local.get('connection.credential'))['connection.credential'])).toBe(false);

@@ -1,6 +1,7 @@
 # 浏览器插件
 
-让平台对话里的 Agent 在用户授权过的站点上操作用户本机的 Chrome / Edge（Manifest V3）。需求见 Tark#528，
+让平台对话里的 Agent 在用户授权过的站点上操作用户本机的浏览器（Manifest V3）。只支持 Chromium 系浏览器（Chrome、Edge 等，
+内核 125 起）；代码和构建脚本里还留着其他浏览器的分支，没有支持，也不提供安装包。需求见 Tark#528，
 插件与平台之间的契约（帧、22 个动作、错误码、两边各自的边界）在 Chat 仓的 `docs/BROWSER_EXTENSION.md`。
 
 ## 连接平台
@@ -20,15 +21,15 @@ fetch 双向通道（计划第 9 节第 11 条定为 A2，契约第 2 节，`src
 
 ### 独立登录与退出
 
-工具栏弹窗点击“连接平台账号”后打开 `<平台>/chat/browser-extension/authorize`。参数为 `install_id`、`browser`（chromium/firefox/safari）、`display_name`、`code_challenge`（43 字符）、`code_challenge_method=S256`、`state`；Chromium/Firefox 另带 `identity.getRedirectURL()` 返回的 `redirect_uri`，用 `identity.launchWebAuthFlow` 等待回调。重复点击复用进行中的登录。
+工具栏弹窗点击“连接平台账号”后打开 `<平台>/chat/browser-extension/authorize`。参数为 `install_id`、`browser`（`chromium`）、`display_name`、`code_challenge`（43 字符）、`code_challenge_method=S256`、`state` 和 `identity.getRedirectURL()` 返回的 `redirect_uri`，用 `identity.launchWebAuthFlow` 等待回调。重复点击复用进行中的登录。
 
-Safari 没有 identity 接口时打开平台授权标签页，只接受该标签页导航到同源 `/chat/browser-extension/callback`；核对 state 后交换凭据，再关闭该授权页。关页、拒绝、state 不符均不保存凭据。校验串和授权过程仅保存在运行期内存；若后台或浏览器退出导致登录中断，重新点击“连接平台账号”即可。
+收到回调后核对 state，再交换凭据。关页、拒绝、state 不符均不保存凭据。校验串和授权过程仅保存在运行期内存；若后台或浏览器退出导致登录中断，重新点击“连接平台账号”即可。
 
-平台授权页向 `POST /chat/browser/authorize/` 提交确认，返回一次性 code 与已经校验的 redirect_uri（由 UI 实现）。插件向 `POST /browser-extension/token` 发送 `{code, code_verifier, install_id, redirect_uri, install_key, install_proof}`，Safari 的 `redirect_uri` 为 `""`，交换请求不发送 browser。`install_key` 是 raw 公钥（65 字节未压缩点），`install_proof` 是安装私钥对 `chat-browser-install-proof/v1\n<install_id>\n<code>`（UTF-8，末尾无换行）的 ECDSA/SHA-256 签名（IEEE P1363，64 字节），两者都是无填充 base64url；Chat 据此确认请求方持有这份安装。浏览器真签样本见 `test/fixtures/install-proof/samples.json`（`node test/probe/install-proof-samples.mjs` 生成），Chromium / Firefox 的密钥持久性实测脚本是 `test/probe/install-key.mjs`（Safari 需在 macOS 上手测）。成功响应直接是 `{credential, account}`。凭据保存在 `storage.local`，绑定当前平台 origin 和安装 ID，不轮换、撤销前有效。旧安装没有凭据时需要独立登录，网页登录或退出不会改变插件登录。
+平台授权页向 `POST /chat/browser/authorize/` 提交确认，返回一次性 code 与已经校验的 redirect_uri（由 UI 实现）。插件向 `POST /browser-extension/token` 发送 `{code, code_verifier, install_id, redirect_uri, install_key, install_proof}`，交换请求不发送 browser。`install_key` 是 raw 公钥（65 字节未压缩点），`install_proof` 是安装私钥对 `chat-browser-install-proof/v1\n<install_id>\n<code>`（UTF-8，末尾无换行）的 ECDSA/SHA-256 签名（IEEE P1363，64 字节），两者都是无填充 base64url；Chat 据此确认请求方持有这份安装。浏览器真签样本见 `test/fixtures/install-proof/samples.json`（`node test/probe/install-proof-samples.mjs` 生成），密钥持久性实测脚本是 `test/probe/install-key.mjs`。成功响应直接是 `{credential, account}`。凭据保存在 `storage.local`，绑定当前平台 origin 和安装 ID，不轮换、撤销前有效。旧安装没有凭据时需要独立登录，网页登录或退出不会改变插件登录。
 
 **授权页不绑定登录发起插件（已知边界，528-AUTHBIND=KEEP）**：平台授权页只校验参数和当前登录用户，不核对打开页面的人就是发起这次登录的插件。安装持有证明只证明换凭据方持有这份安装的私钥，不证明用户是在自己发起的登录中点了“允许”。别人用自己的插件生成授权链接，用户点“允许”后平台也会签发授权码。
 
-现有缓解是回调地址只接受浏览器给插件保留的地址：授权码留在点“允许”的浏览器里，Safari 留在平台回调页网址里。对方还得在授权码有效期 60 秒内另行取得用户抄回的网址或授权码，才能完成换凭据。这一边界来自源码核对，非发起浏览器收到跳转时的表现尚未做真机实测；本次维持现状，不加同浏览器签名或核对码等技术绑定。完整范围见 Chat 仓 `docs/BROWSER_EXTENSION.md` 2.3。
+现有缓解是回调地址只接受浏览器给插件保留的地址：授权码留在点“允许”的浏览器里。对方还得在授权码有效期 60 秒内另行取得用户抄回的网址或授权码，才能完成换凭据。这一边界来自源码核对，非发起浏览器收到跳转时的表现尚未做真机实测；本次维持现状，不加同浏览器签名或核对码等技术绑定。完整范围见 Chat 仓 `docs/BROWSER_EXTENSION.md` 2.3。
 
 401 或 `closed.revoked` 清除本机凭据、站点授权、对话/共享/接管状态，停止重连并等待重新授权；保留用户网页。退出登录向 `POST /browser-extension/logout` 发送 `{install_id}`，同样带 Bearer、omit，同时清理本机授权。网络失败仍退出本机并提示在平台移除设备，不能据此声称服务端已撤销。
 
@@ -49,10 +50,11 @@ PLATFORM_ORIGIN=https://<平台对外地址> pnpm build        # 产物在 dist/
 
 ## 开发者模式安装
 
-`chrome://extensions`（Edge 是 `edge://extensions`）打开「开发者模式」→「加载已解压的扩展程序」→ 选 `dist/`。
+`chrome://extensions`（Edge 是 `edge://extensions`）打开“开发者模式”（Edge 叫“开发人员模式”）→ 点“加载未打包的扩展程序”（Edge 叫“加载解压缩的扩展”）→ 选 `dist/`。
+再把插件固定到工具栏，打开它点“连接平台账号”，在平台页面上点“允许”，插件右上角显示“已连接”即可使用。
 manifest 里的 `key` 固定开发者模式插件 id：**`agagklnjfndomhambbpfhenaoclcbpmo`**，对应私钥不在仓库里。安装身份由用户授权和 PKCE 验证，不再登记插件 Origin 白名单。
 
-默认构建权限：`debugger`、`tabs`、`tabGroups`、`storage`、`downloads`、`scripting`、`identity`，以及平台地址的主机权限。没有 `cookies` 权限或 Cookie 事件监听，生产构建检查产物不含 Cookie API。DOM 构建保留 `tabs`、`storage`、`scripting` 和 `identity`；`--browser safari` 省略 Safari 不支持的 `identity` 权限，配合既有 DOM/event 模式构建。
+默认构建权限：`debugger`、`tabs`、`tabGroups`、`storage`、`downloads`、`scripting`、`identity`，以及平台地址的主机权限。没有 `cookies` 权限或 Cookie 事件监听，生产构建检查产物不含 Cookie API。DOM 构建保留 `tabs`、`storage`、`scripting` 和 `identity`。
 
 可选 http(s) 来源权限仅在用户点击切换服务器或显示控制条时按具体来源申请。不申请 `proxy`、`management`，不声明 `externally_connectable`，不注册自动内容脚本。原调试执行层的安装提示来自 `debugger` 权限。主机权限按浏览器匹配规则不带端口，实际 fetch 请求保留完整平台来源。
 
@@ -91,7 +93,7 @@ pnpm build --platform-origin https://example.edu --execution-backend dom --backg
 
 只读原型仅读取明确共享且浏览器授予来源权限的当前页；共享后通过「授予网页权限并显示控制条」申请原生页面访问权限。只支持单文档的快照/ref/depth/boxes；存在 iframe、受限页面或零视口时整页拒绝，不返回删减快照。不提供导航、写入、上传下载或调试近似执行。切换当前读取页可先取消原当前页共享，再共享新页。
 
-Linux Chromium 已验证只读原型和独立登录的本地真实扩展 E2E。Firefox 既有临时扩展探针验证基础 API 与合成页面；本轮 Firefox identity 与 Safari 标签回调另有单元契约测试。Firefox 独立登录真机联调、Safari 真机加载/执行及跨仓真实服务联调尚未验证；Linux WebKit 不作为 Safari 扩展验证。事件后台产物仍是原型，不表示这些浏览器已经具备完整执行能力。
+Linux Chromium 已验证只读原型和独立登录的本地真实扩展 E2E。事件后台产物仍是原型。
 
 ## 网页控制与确认结果
 
@@ -186,8 +188,8 @@ YAML 形态，可交互的元素带 `[ref=e12]`。iframe 的内容缩进拼在 `
   结果仍是 `ok`，`payload.download_failed` 为 `true`，`message` 写原因并写明不要重做。文件超过平台的文件上限时回
   `file_too_large`（`files` 回 413 也一样）。
 - 弹窗「共享此页」下面写明会共享给谁：「将共享给：<对话标题>」（标题来自请求的 `conversation_title`，按纯文本
-  显示）；最近用过浏览器的对话标题为空时「将共享给最近使用浏览器的对话」，还没有对话用过时「将共享给下一个使用
-  浏览器的对话」。
+  显示）；最近用过浏览器的对话标题为空时「将共享给最近使用浏览器的对话」。还没有对话用过浏览器时不显示共享按钮，
+  提示先让助手用一次浏览器。
 - 连接：`rotate`（连接到了 5 分钟寿命）与 `server_shutdown` 立刻重连；断线、404、429 按 1 秒起翻倍、封顶 60 秒、
   带抖动的退避重连；401 或 `closed.revoked` 清理凭据和本机授权、等待独立登录，不自动重连；`stream` 上 403 停住，
   弹窗提示检查设备授权，点“重新连接”再试；`protocol_unsupported` 提示升级、不重连。轮换、重连之后，旧连接上开始的请求，它的
