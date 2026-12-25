@@ -23,7 +23,7 @@ Running 3 tests using 1 worker
       33 |     } finally { await h.close(); }
       34 |   });
       35 | }
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/scroll-diagnostic.spec.ts:32:50
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/scroll-diagnostic.spec.ts:32:50
 
     Error Context: test-results/scroll-diagnostic-scroll-diagnostic-full/error-context.md
 

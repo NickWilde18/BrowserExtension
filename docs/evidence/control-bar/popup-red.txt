@@ -27,7 +27,7 @@ Running 1 test using 1 worker
       21 |   await expect(popup.locator('#controlledConversations')).toContainText('待恢复的任务');
       22 |   await popup.locator('#controlledConversations button').click();
       23 |   expect((await call(h, 'open', { url: `${A}/form.html` })).outcome).toBe('ok');
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/control-bar.spec.ts:20:62
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/control-bar.spec.ts:20:62
 
     Error Context: test-results/control-bar-最后一页关闭后，可信popup可恢复指定对话，全局恢复不会越过对话接管/error-context.md
 

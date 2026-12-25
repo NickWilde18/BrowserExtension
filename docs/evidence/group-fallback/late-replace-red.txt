@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
+ RUN  v4.1.12 /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
 
  ❯ test/unit/tab-lifecycle.test.ts (5 tests | 1 failed | 4 skipped) 11ms
      × 回退页已替换 ID 后，迟到分组清理新 ID，不碰旧 ID 10ms

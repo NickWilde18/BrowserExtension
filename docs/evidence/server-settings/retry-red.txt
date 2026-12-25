@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
+ RUN  v4.1.12 /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
 
  ❯ test/unit/server-settings.test.ts (8 tests | 1 failed | 7 skipped) 7ms
      × 切换失败后选回原来源也重建运行期，不把已销毁连接当作恢复成功 6ms

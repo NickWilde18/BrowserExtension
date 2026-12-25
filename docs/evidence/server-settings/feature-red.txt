@@ -18,7 +18,7 @@ Running 1 test using 1 worker
       21 |   expect(typeof state.serverEpoch).toBe('string');
       22 |   const switched = await p.evaluate(({ origin, epoch }) => chrome.runtime.sendMessage({ type: 'popup:setServer', origin, epoch }), { origin: A, epoch: state.serverEpoch });
       23 |   expect(switched).toMatchObject({ ok: true });
-        at /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/server-settings.spec.ts:20:30
+        at /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension/test/e2e/server-settings.spec.ts:20:30
 
     Error Context: test-results/server-settings-服务器配置可读；切换到同主机另一来源也清除同名账号的授权与页归属/error-context.md
 

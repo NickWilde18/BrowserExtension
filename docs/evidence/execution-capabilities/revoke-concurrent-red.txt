@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
+ RUN  v4.1.12 /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
 
  ❯ test/unit/site-lifecycle.test.ts (3 tests | 1 failed) 10ms
      × 同时撤销两个站点时两次清理都必须执行 7ms

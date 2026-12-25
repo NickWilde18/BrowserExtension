@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
+ RUN  v4.1.12 /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
 
  ❯ test/unit/tab-fallback.test.ts (3 tests | 3 failed) 11ms
      × 分组拒绝时仍登记并返回自己创建的标签 5ms

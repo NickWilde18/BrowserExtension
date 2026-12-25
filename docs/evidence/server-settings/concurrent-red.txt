@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
+ RUN  v4.1.12 /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
 
  ❯ test/unit/server-settings.test.ts (7 tests | 1 failed | 6 skipped) 60ms
      × 两个设置页同时通过权限检查，也只允许一次切换提交 59ms

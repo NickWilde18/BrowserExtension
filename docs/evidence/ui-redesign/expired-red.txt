@@ -1,5 +1,5 @@
 
- RUN  v4.1.12 /home/linche/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
+ RUN  v4.1.12 /home/user/.cache/foreman/wt/528-BrowserExtension/.claude/worktrees/tark528-extension
 
  ↓ test/unit/approval.test.ts > 确认窗：独立打开并留给页面按内容调整高度 > 短确认不再预留固定 600px 高度，仍使用独立 popup 并获得焦点
  ↓ test/unit/approval.test.ts > ApprovalRegistry：放行只认自己发出的请求（按 request_id + approval_id + kind） > 对得上的 approval 交出结论
